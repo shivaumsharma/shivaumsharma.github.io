@@ -43,7 +43,7 @@
                     <div><dt>Role</dt><dd>Designed and built the engine and API</dd></div>
                     <div><dt>Context</dt><dd>Started as my BHEL internship project (May to Jun 2025)</dd></div>
                     <div><dt>Stack</dt><dd>Python (standard library core), FastAPI, PostgreSQL, SQLAlchemy 2.0, Alembic, Docker</dd></div>
-                    <div><dt>Scale</dt><dd>141 tests in the repo, 100+ at BHEL</dd></div>
+                    <div><dt>Scale</dt><dd>141 tests in the repo</dd></div>
             </dl>
 
             <section class="case__sec">
@@ -62,8 +62,8 @@
                 <h2>Decisions that mattered</h2>
                 <ol class="case__decisions">
                     <li><h3>Keep the domain layer free of frameworks</h3><p>The graph and algorithms import neither FastAPI nor SQLAlchemy. That makes them testable in isolation with no database, so the algorithm tests run in well under a second, and reusable outside a web API.</p></li>
-                    <li><h3>Write the algorithms myself, then measure them</h3><p>Owning the code meant I could find the bottleneck in it: an O(E²) step that took 40 seconds on 10K to 50K node graphs. Fixing it brought the run to 0.1 seconds, a 400× speedup.</p></li>
-                    <li><h3>Check the output against people who know the domain</h3><p>Criticality scores reached 94% alignment with domain-expert rankings across 12+ projects, and the work was approved by BHEL IT leadership.</p></li>
+                    <li><h3>Write the algorithms myself, then measure them</h3><p>Owning the code meant I could test its costs. Rejecting duplicate edges by scanning only the source node's own edges is O(out-degree); scanning every edge would make building a graph O(E²). A benchmark in the repo builds the same generated graph both ways: 0.09 seconds against 40.8 seconds at 10K nodes and 50K edges.</p></li>
+                    <li><h3>Label the baseline</h3><p>The slow variant is a version I wrote for the benchmark, not an old copy of the code or a third-party library, so the ratio isolates one design choice and nothing more. The README says so next to the table.</p></li>
                     <li><h3>Secure by default</h3><p>There is no default JWT secret or demo admin account. The first registered user bootstraps as admin, everyone after starts as viewer.</p></li>
                 </ol>
             </section>
@@ -71,12 +71,11 @@
             <section class="case__sec">
                 <h2>Results</h2>
                 <ul class="case__results">
-                    <li><strong>400×</strong><span>faster on 10K to 50K node graphs (40s to 0.1s)</span></li>
-                    <li><strong>94%</strong><span>alignment with domain-expert criticality rankings</span></li>
-                    <li><strong>12+</strong><span>projects it was applied across at BHEL</span></li>
+                    <li><strong>435×</strong><span>faster than a scan-all-edges baseline at 10K nodes, 50K edges (40.8s to 0.09s)</span></li>
+                    <li><strong>26×</strong><span>at 500 nodes and 2,500 edges; the ratio grows with graph size</span></li>
                     <li><strong>141</strong><span>tests in the open-source repo</span></li>
                 </ul>
-                <p class="case__note">The 400× figure compares the fixed engine against my own earlier implementation, not against a third-party graph library.</p>
+                <p class="case__note">Run it yourself: <a href="https://github.com/shivaumsharma/Nexus/blob/main/benchmarks/bench_add_edge.py" target="_blank" rel="noopener">benchmarks/bench_add_edge.py</a>. One machine (Python 3.13, Windows). The baseline is a reconstruction written for the benchmark, not a third-party graph library and not an earlier version of the code.</p>
             </section>
 
             <section class="case__sec">

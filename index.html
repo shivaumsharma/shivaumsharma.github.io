@@ -84,7 +84,7 @@
             <a class="stat" href="work/diginyaya.html"><strong>23,841</strong><span>archived court judgments scored by DigiNyaya</span></a>
             <a class="stat" href="work/finsight.html"><strong>~1,000</strong><span>tickers in FinSight&#x27;s point-in-time backtest</span></a>
             <a class="stat" href="work/argus.html"><strong>99.2%</strong><span>precision on YelpChi, real labelled fraud data (Argus)</span></a>
-            <a class="stat" href="work/nexus.html"><strong>400&times;</strong><span>faster graph engine on 10K to 50K node graphs (Nexus)</span></a>
+            <a class="stat" href="work/nexus.html"><strong>435&times;</strong><span>faster edge insertion than a scan-all baseline at 50K edges (Nexus benchmark)</span></a>
             <a class="stat" href="work/diginyaya.html"><strong>56.3%</strong><span>full match with the real court on 15,573 judged cases (DigiNyaya, rule-based engine)</span></a>
         </section>
 
@@ -219,11 +219,10 @@
                     <p class="project__kicker">Graph engine · Backend · BHEL internship</p>
                     <h3 class="project__title">Nexus</h3>
                     <p class="project__what">Models a company's systems, vendors and supply chains as a directed graph, then answers: if this node fails, what else breaks, and which nodes are single points of failure? The graph algorithms are written from scratch with no graph libraries.</p>
-                    <p class="proof">40s &rarr; 0.1s (400&times;) on 10K&ndash;50K node graphs &middot; 141 tests &middot; open source</p>
+                    <p class="proof">40.8s &rarr; 0.09s (435&times;) building a 10K-node, 50K-edge graph, vs a reconstructed baseline &middot; 141 tests &middot; open source</p>
                     <ul class="bullets">
                         <li>BFS, DFS, Dijkstra, max-flow/min-cut, cycle detection, topological sort, Tarjan's SCC, with cascading-failure simulation on top.</li>
-                        <li>Fixed an O(E²) bottleneck: <strong>40s to 0.1s</strong> on 10K to 50K node graphs (<strong>400×</strong>), approved by BHEL IT leadership.</li>
-                        <li><strong>94%</strong> alignment with domain-expert criticality rankings across 12+ projects.</li>
+                        <li>Duplicate-edge check scans only the source node's own edges instead of every edge. A <a href="https://github.com/shivaumsharma/Nexus/blob/main/benchmarks/bench_add_edge.py" target="_blank" rel="noopener">benchmark in the repo</a> builds the same 10K-node, 50K-edge graph in <strong>0.09s versus 40.8s</strong> (<strong>435×</strong>) for a scan-all baseline I reconstructed for the test; one machine, and the baseline is not a historical version of the code.</li>
                         <li>FastAPI, async SQLAlchemy 2.0, PostgreSQL, JWT with role-based access, Alembic migrations, Docker and CI/CD; 141 local tests.</li>
                     </ul>
                     <ul class="chips"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy 2.0</li><li>Docker</li><li>GitHub Actions</li></ul>
@@ -324,7 +323,7 @@
                     <div class="card__body">
                         <p class="project__kicker">Government data analysis · DoT internship</p>
                         <h3 class="card__title">PM-JANMAN Connectivity Analysis</h3>
-                        <p>Gap analysis of mobile-tower rollout to tribal habitations in Madhya Pradesh, benchmarked against 3,048 uncovered habitations across 15 states. Findings were used to guide funding decisions and covered in a Times of India article.</p>
+                        <p>Gap analysis of mobile-tower rollout to tribal habitations in Madhya Pradesh, benchmarked against 3,048 uncovered habitations across 15 states. Findings were used to guide funding decisions.</p>
                         <span class="text-link text-link--static">Python · Pandas · Plotly · Streamlit</span>
                     </div>
                 </article>
@@ -421,7 +420,7 @@ grade     realized forward returns,
                         <p class="tl__org">MAHE Innovation Centre (oversees 8 Entrepreneurship Cells), Bengaluru</p>
                         <ul>
                             <li>Led a portfolio of 8 to 9 startups and managed a ₹1.5L budget; mentored 12+ founders on product-market fit and go-to-market.</li>
-                            <li>Outcomes: ₹4L+ raised, 2 startups selected for an IIT Delhi cohort, quarterly demo days drawing 15+ angels and VCs.</li>
+                            <li>Ran quarterly demo days drawing 15+ angels and VCs.</li>
                         </ul>
                     </div>
                 </li>
@@ -441,8 +440,8 @@ grade     realized forward returns,
                         <h3>IT Intern</h3>
                         <p class="tl__org">Bharat Heavy Electricals Limited (BHEL), Bhopal</p>
                         <ul>
-                            <li>Built a directed weighted graph engine in pure Python for infrastructure dependency modeling, with 100+ unit tests and a 400× speedup on large graphs.</li>
-                            <li>Designed the FastAPI and PostgreSQL service for cascade-failure simulation and criticality scoring: 94% alignment with domain-expert rankings, deployed with Docker and CI/CD.</li>
+                            <li>Built a directed weighted graph engine in pure Python for infrastructure dependency modeling; it later became the open-source Nexus project.</li>
+                            <li>Designed the FastAPI and PostgreSQL service for cascade-failure simulation and criticality scoring, deployed with Docker and CI/CD.</li>
                         </ul>
                     </div>
                 </li>
@@ -453,7 +452,7 @@ grade     realized forward returns,
                         <p class="tl__org">Department of Telecommunications, Govt. of India, Bhopal</p>
                         <ul>
                             <li>Ran a data-driven gap analysis of a national telecom infrastructure programme (SQL, Python, Tableau) and presented findings to senior IAS officers.</li>
-                            <li>Findings were approved by senior officials, used to guide funding decisions, and cited in a Times of India article on the scheme's rollout gaps.</li>
+                            <li>Findings were approved by senior officials and used to guide funding decisions.</li>
                         </ul>
                     </div>
                 </li>
