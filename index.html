@@ -187,7 +187,7 @@
                     <p class="project__kicker">Agentic AI · Fintech · 2026</p>
                     <h3 class="project__title">FinSight AI</h3>
                     <p class="project__what">An equity-research and paper-trading platform. Ask about any listed company and an LLM planner picks the tools it needs (market data, SEC and NSE filings, DCF valuation, sentiment) and writes a sourced, institutional-style report.</p>
-                    <p class="proof">~1,000-ticker point-in-time backtest &middot; 1,000+ tests &middot; live on Vercel, plus a Hugging Face research demo</p>
+                    <p class="proof">~1,000-ticker point-in-time backtest &middot; 1,000+ tests &middot; demo with saved data on Vercel</p>
                     <ul class="bullets">
                         <li>RAG over live SEC EDGAR and NSE India filings with FinBERT sentiment; every report is scored on grounding and citation before display. Moving the local LLM to llama.cpp cut narrative generation from ~257 s to ~65 s on the same machine (<a href="https://github.com/shivaumsharma/FinSight-AI/blob/main/EVALUATION.md" target="_blank" rel="noopener">method</a>).</li>
                         <li>From-scratch WACC, FCFF and DCF engine with Monte Carlo simulation and a 31-signal factor scorecard.</li>
@@ -197,12 +197,11 @@
                     </ul>
                     <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>FastAPI</li><li>ChromaDB</li><li>FinBERT</li><li>Snowflake</li><li>Terraform</li><li>AWS</li></ul>
                     <div class="project__links">
-                        <a class="btn btn--small" href="https://web-ten-blond-39.vercel.app" target="_blank" rel="noopener">Live platform</a>
-                        <a class="btn btn--small btn--ghost" href="https://huggingface.co/spaces/shivaumsharma/finsight-ai" target="_blank" rel="noopener">Research demo</a>
+                        <a class="btn btn--small" href="https://web-ten-blond-39.vercel.app" target="_blank" rel="noopener">Open the demo</a>
                         <a class="btn btn--small btn--ghost" href="https://github.com/shivaumsharma/FinSight-AI" target="_blank" rel="noopener">Code</a>
                         <a class="btn btn--small btn--ghost" href="work/finsight.html">Case study</a>
                     </div>
-                    <p class="project__note">The research demo runs on a free Hugging Face tier that pauses when the shared quota runs out. If it shows &ldquo;Space Paused&rdquo;, press &ldquo;Restart this Space&rdquo; and give it a minute or two to wake.</p>
+                    <p class="project__note">The demo runs on saved data, with no login: three real reports and a snapshot of market data. I switched the hosted backend off to avoid running costs.</p>
                 </div>
                 <div class="project__visual">
                     <div class="phones">
