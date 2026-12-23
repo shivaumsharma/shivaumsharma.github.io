@@ -81,11 +81,11 @@
 
         <!-- NUMBERS -->
         <section class="wrap stats reveal" aria-label="Selected results">
-            <a class="stat" href="work/diginyaya.html"><strong>23,841</strong><span>archived court judgments scored by DigiNyaya</span></a>
+            <a class="stat" href="work/diginyaya.html"><strong>603</strong><span>contested court cases in DigiNyaya&#x27;s test, none used for tuning</span></a>
             <a class="stat" href="work/finsight.html"><strong>~1,000</strong><span>tickers in FinSight&#x27;s point-in-time backtest</span></a>
             <a class="stat" href="work/argus.html"><strong>99.2%</strong><span>precision on YelpChi, real labelled fraud data (Argus)</span></a>
             <a class="stat" href="work/nexus.html"><strong>435&times;</strong><span>faster edge insertion than a scan-all baseline at 50K edges (Nexus benchmark)</span></a>
-            <a class="stat" href="work/diginyaya.html"><strong>56.3%</strong><span>full match with the real court on 15,573 judged cases (DigiNyaya, rule-based engine)</span></a>
+            <a class="stat" href="work/diginyaya.html"><strong>79%</strong><span>of cases the claimant lost were caught by handing 43% to a person (DigiNyaya routing test)</span></a>
         </section>
 
         <!-- CURRENTLY BUILDING -->
@@ -105,7 +105,7 @@
                 </li>
                 <li>
                     <b>DigiNyaya</b>
-                    <p>Growing the real-court evaluation set and tightening its safety gate, after moving its deployment to AWS. Finishing the TypeScript migration of the frontend.</p>
+                    <p>Finishing the research papers around it, and working on which cases should go to a person.</p>
                 </li>
             </ul>
         </section>
@@ -115,7 +115,7 @@
             <header class="section__head reveal">
                 <p class="eyebrow">Selected work</p>
                 <h2 class="section__title">Four systems I'd want you to look at first.</h2>
-                <p class="section__lead">Each one is a working product with tests, evaluation, and deployment, not a notebook. I lead with what it is, then what I measured.</p>
+                <p class="section__lead">Each one is a working product with tests and evaluation, not a notebook. I lead with what it is, then what I measured.</p>
             </header>
 
             <!-- DigiNyaya -->
@@ -123,16 +123,16 @@
                 <div class="project__body">
                     <p class="project__kicker">Multi-agent AI · Legal tech · 2026</p>
                     <h3 class="project__title">DigiNyaya</h3>
-                    <p class="project__what">A prototype where a citizen files a civil dispute and five coordinated AI agents parse the claim, research precedent, analyse both sides, mediate, and draft a resolution. Anything weak, out of scope, or contested is routed to a human reviewer instead of the AI. I evaluate it on archived court judgments.</p>
-                    <p class="proof">56.3% full match with the real court (rule-based engine) &middot; 23,841 judgments scored &middot; 510 backend tests &middot; runs on AWS</p>
+                    <p class="project__what">A prototype where a citizen files a civil dispute and five coordinated AI agents parse the claim, research precedent, analyse both sides, mediate, and draft a resolution. Anything weak, out of scope, or unclear is routed to a human reviewer instead of the AI. I evaluate it on archived court judgments.</p>
+                    <p class="proof">Tested on 833 held-out court cases &middot; 1,000+ backend tests &middot; prototype, no live users</p>
                     <ul class="bullets">
-                        <li>Evaluated on <strong>23,841 archived district-court judgments</strong> with an LLM judge: <strong>65.3%</strong> resolved without escalation, 34.7% sent to a human reviewer.</li>
-                        <li><strong>56.3%</strong> full match with the real court (right winner and relief within &plusmn;20%) on 15,573 judged cases. Winner accuracy is 75.1%; macro-F1 0.634 versus 0.454 for an always-claimant baseline.</li>
-                        <li>These results are for the rule-based pipeline. Running the LLM agents on a 2,000-case sample <strong>lowered</strong> winner accuracy from 75.0% to 61.6%; after one calibration fix they reach parity (71.8% vs 71.1%), not an improvement.</li>
-                        <li>Weakest area: small-claims debt recovery at 47.5% full match. Deterministic guardrails clamp every relief amount and filter every citation to what was retrieved; a SHA-256 hash-chained audit log makes history tamper-evident.</li>
-                        <li>Five-agent pipeline with a two-checkpoint human safety gate, 11 languages, 510 backend tests, CI on every PR.</li>
+                        <li>Tested on 833 district-court cases it was never tuned on. In the <strong>603 contested</strong> ones it answered 93% and picked the right winner in <strong>80.1%</strong> of those. Always picking the claimant gets 79.4%, so it adds little there.</li>
+                        <li>Handing cases over works better. In a separate setup, where a classifier decides, <strong>43%</strong> of contested cases go to a person, and they include <strong>79%</strong> of the ones the claimant lost.</li>
+                        <li>I withdrew an earlier &ldquo;full match with the court&rdquo; figure. The amount it proposes is nearly always just the amount claimed, so matching the court showed no skill.</li>
+                        <li>Relief amounts are clamped, citations are filtered to what was retrieved, and only a person can dismiss a case. A SHA-256 hash-chained log makes changes to the history detectable.</li>
+                        <li>Five-agent pipeline, an interface in 11 Indian languages, 1,000+ backend tests, CI on every PR. It ran on AWS until I shut the hosting down to avoid the cost.</li>
                     </ul>
-                    <ul class="chips"><li>Python</li><li>FastAPI</li><li>React + TypeScript</li><li>PostgreSQL</li><li>SSE streaming</li><li>AWS + Terraform</li></ul>
+                    <ul class="chips"><li>Python</li><li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>SSE streaming</li><li>AWS + Terraform</li></ul>
                     <div class="project__links">
                         <a class="btn btn--small" href="work/diginyaya.html">Case study</a>
                     </div>
@@ -147,7 +147,7 @@
                             <li><b>4</b> Mediation <small>proposal, numbers clamped to precedent</small></li>
                             <li><b>5</b> Resolution <small>streamed order, verified citations</small></li>
                         </ol>
-                        <div class="gate"><span>Safety gate</span> weak, out-of-scope or contested case <i aria-hidden="true">→</i> <strong>human reviewer</strong></div>
+                        <div class="gate"><span>Safety gate</span> weak, out-of-scope or unclear case <i aria-hidden="true">→</i> <strong>human reviewer</strong></div>
                     </div>
                 </div>
             </article>
@@ -511,7 +511,7 @@ grade     realized forward returns,
                 <p class="eyebrow">About</p>
                 <h2 class="section__title">Engineer by training, product-minded by habit.</h2>
                 <p>I'm a final-year B.Tech student in Computer Science (Data Science) at Manipal Institute of Technology, Bengaluru, graduating in 2027. My coursework covers machine learning, NLP, big data and databases; most of what I know, though, came from shipping things and finding out where they break.</p>
-                <p>A pattern runs through my projects: I measure the thing, publish the number, and fix the cause. When FinSight's backtest showed it losing to a naive baseline, I diagnosed why instead of hiding it. When DigiNyaya's early pilot numbers did not hold up on a far larger set of archived judgments, I retired them and published the lower ones.</p>
+                <p>A pattern runs through my projects: I measure the thing, publish the number, and fix the cause. When FinSight's backtest showed it losing to a naive baseline, I diagnosed why instead of hiding it. When DigiNyaya's early numbers did not hold up on larger and stricter tests, I retired them and published the lower ones.</p>
                 <p>Outside of code I served as President of the MAHE Innovation Centre until September 2026, which kept me close to founders, go-to-market questions and the messy business side of building products. I'm looking for internships in AI/ML engineering and product management, especially where AI meets finance.</p>
                 <p>Away from the keyboard I'm a former FIDE-rated chess player (peak rating 1400), and I was President of 64 Squares. I also served as Logistics Head for Techfest at Manipal.</p>
             </div>

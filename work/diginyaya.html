@@ -42,8 +42,8 @@
             <dl class="case__facts">
                     <div><dt>Role</dt><dd>Engineer and product owner: agents, retrieval, evaluation, CI and cloud</dd></div>
                     <div><dt>When</dt><dd>2026, still in active development</dd></div>
-                    <div><dt>Stack</dt><dd>Python, FastAPI, React + TypeScript, PostgreSQL, SSE, AWS + Terraform</dd></div>
-                    <div><dt>Status</dt><dd>Prototype; evaluated on archived judgments</dd></div>
+                    <div><dt>Stack</dt><dd>Python, FastAPI, React, PostgreSQL, SSE, AWS + Terraform</dd></div>
+                    <div><dt>Status</dt><dd>Prototype, tested on archived judgments; no live users</dd></div>
             </dl>
 
             <section class="case__sec">
@@ -55,43 +55,43 @@
             <section class="case__sec">
                 <h2>What I built</h2>
                 <p>Five coordinated agents (ingestion, precedent research, argument analysis, mediation, resolution drafting) run through a hand-rolled orchestration state machine that routes on confidence, loops back to research when precedent coverage is thin, and pauses for the mediation decision.</p>
-                <p>A two-checkpoint safety gate sends weak, out-of-scope or contested cases to a human reviewer before the AI can decide. Resolutions stream over Server-Sent Events from a durable, hash-chained event log, so a page refresh never loses or duplicates a run.</p>
+                <p>A two-checkpoint safety gate sends weak, out-of-scope or unclear cases to a human reviewer before the AI can decide. Resolutions stream over Server-Sent Events from a durable, hash-chained event log, so a page refresh never loses or duplicates a run.</p>
             </section>
 
             <section class="case__sec">
                 <h2>Decisions that mattered</h2>
                 <ol class="case__decisions">
-                    <li><h3>Put deterministic guardrails around every model output</h3><p>The model proposes; code disposes. Relief amounts are clamped to a band derived from real precedents, dismissal is forced whenever the respondent&#x27;s case is at least as strong as the claimant&#x27;s, and citations are filtered to what was actually retrieved. Hallucinated citations are blocked before they reach a user.</p></li>
+                    <li><h3>Put deterministic guardrails around every model output</h3><p>The model proposes; code disposes. Relief amounts are clamped to a band derived from real precedents, only a person can dismiss a case, and citations are filtered to what was actually retrieved. Hallucinated citations are blocked before they reach a user.</p></li>
                     <li><h3>Hide the winnability score from the respondent</h3><p>Claimants see a 0 to 100 case-strength score before filing. Showing the same score to respondents let them coast on a low-effort reply because the AI had &quot;already decided&quot; the case was weak, so respondents see the evidence review but not the score.</p></li>
-                    <li><h3>Evaluate against real judgments, and retire numbers that did not hold up</h3><p>My first figures (a &ldquo;50% to 67%&rdquo; improvement) came from a pilot of 46 judgments. I scaled the evaluation to 23,841 archived district-court judgments, treated that pilot as superseded, and now publish the larger-set numbers, including the unflattering ones.</p></li>
+                    <li><h3>Evaluate against real judgments, and retire numbers that did not hold up</h3><p>My first figures (a &ldquo;50% to 67%&rdquo; improvement) came from a pilot of 46 judgments. I scaled the evaluation to 23,841 archived district-court judgments, treated that pilot as superseded, and later replaced that run too with a stricter test. I now use a fixed set of 833 cases the system was never tuned on, and report contested cases separately.</p></li>
                 </ol>
             </section>
 
             <section class="case__sec">
                 <h2>Results</h2>
                 <ul class="case__results">
-                    <li><strong>23,841</strong><span>archived district-court judgments evaluated</span></li>
-                    <li><strong>65.3%</strong><span>resolved without escalation; 34.7% went to a human</span></li>
-                    <li><strong>56.3%</strong><span>full match with the real court, of 15,573 judged cases</span></li>
-                    <li><strong>75.1%</strong><span>winner accuracy</span></li>
+                    <li><strong>833</strong><span>held-out court cases: 603 contested, 230 where the respondent did not appear</span></li>
+                    <li><strong>80.1%</strong><span>right winner in the contested cases it answered (93% of them)</span></li>
+                    <li><strong>79.4%</strong><span>what always picking the claimant scores on the same contested cases</span></li>
+                    <li><strong>79%</strong><span>of claimant losses caught by a routing setup that hands 43% of contested cases to a person</span></li>
                 </ul>
-                <p class="case__note">Full match means the right winner and a relief amount within &plusmn;20% of the real award, scored by an LLM judge on archived eCourts and Indian Kanoon open data. Macro-F1 is 0.634 versus 0.454 for an always-claimant baseline. The weakest area is small-claims debt recovery (47.5% full match, 7,549 cases).</p>
+                <p class="case__note">The 80.1% and the 79% come from two different setups: the pipeline as shipped, and one where a classifier leads and the pipeline can veto. The correct answers come from a rule applied to each case&#x27;s outcome summary, so they contain some errors. Run on 16 November 2026.</p>
             </section>
 
             <section class="case__sec">
                 <h2>What went wrong, and what is next</h2>
                 <ul class="bullets">
-                    <li>The 23,841-case results are for the rule-based pipeline, not the LLM agents. Running the agents on a 2,000-case sample lowered winner accuracy from 75.0% to 61.6% (95% CI of the gap 11.1 to 15.5 points); the cause is one uncalibrated analysis score. After a fix fitted on half of 994 cases and checked on 298 unseen ones, the agents reached 71.8% against 71.1% for the rule-based engine: parity, not an improvement.</li>
-                    <li>A fine-tuned InLegalBERT baseline scores 86.8% winner accuracy (macro-F1 0.782) on the held-out text, above the pipeline&#x27;s 75.1%. On cases rebuilt from pre-decision text it falls from 84.5% to 79.2%, while the pipeline&#x27;s accuracy on the rebuilt cases moves from 80.9% to 81.2%, so no inflation above about 5 points is detectable for the pipeline.</li>
-                    <li>The pipeline&#x27;s confidence score correlates only weakly with correctness (0.19), so it is a poor guide to when an output can be trusted.</li>
-                    <li>The live AWS backend could not complete a single login until 14 September: the single-instance environment had no TLS listener and the frontend correctly refused plain HTTP. I fixed it with a CloudFront distribution in front of the backend.</li>
-                    <li>There is deliberately no self-service data deletion yet. A case record doubles as an evidentiary audit trail, so what to purge is a legal decision, not one I should make in code.</li>
+                    <li>On contested cases the pipeline is about level with always picking the claimant (80.1% against 79.4%). It is not a useful predictor of who wins.</li>
+                    <li>The useful part is deciding what to hand over, and most of that comes from the classifier. At the same hand-over rate, the classifier alone catches the same 79%. Most of the cases handed over (62%) were ones the claimant won, and I have not measured whether human review improves the outcome.</li>
+                    <li>I withdrew an earlier &ldquo;56.3% full match with the real court&rdquo; figure. The proposed amount equalled the amount claimed in 491 of 493 proposals from the fallback engine, so matching the court&#x27;s amount showed no skill.</li>
+                    <li>The pipeline&#x27;s confidence separates right from wrong only a little (AUROC 0.61, where 0.5 is chance).</li>
+                    <li>The AWS backend could not complete a single login until 14 September: it had no TLS listener and the frontend correctly refused plain HTTP. I fixed it with a CloudFront distribution, and have since shut the hosting down to avoid the cost.</li>
                 </ul>
-                <p class="case__next"><b>Next:</b> Finishing the TypeScript migration of the frontend and growing the evaluation set.</p>
+                <p class="case__next"><b>Next:</b> Measuring whether a person reviewing the handed-over cases gets better results.</p>
             </section>
 
             <div class="case__links">
-                    <p>The source code is in a private repository. Happy to walk through it on a call.</p>
+                    <p>The code is private right now because the research papers are still in progress. Happy to walk through it on a call.</p>
             </div>
 
             <nav class="case__more" aria-label="Other case studies">
