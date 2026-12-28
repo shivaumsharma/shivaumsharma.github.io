@@ -124,7 +124,7 @@
                     <p class="project__kicker">Multi-agent AI · Legal tech · 2026</p>
                     <h3 class="project__title">DigiNyaya</h3>
                     <p class="project__what">A prototype where a citizen files a civil dispute and five coordinated AI agents parse the claim, research precedent, analyse both sides, mediate, and draft a resolution. Anything weak, out of scope, or unclear is routed to a human reviewer instead of the AI. I evaluate it on archived court judgments.</p>
-                    <p class="proof">Tested on 833 held-out court cases &middot; 1,000+ backend tests &middot; prototype, no live users</p>
+                    <p class="proof">Tested on 833 held-out court cases &middot; 1,000+ backend tests &middot; prototype</p>
                     <ul class="bullets">
                         <li>Tested on 833 district-court cases it was never tuned on. In the <strong>603 contested</strong> ones it answered 93% and picked the right winner in <strong>80.1%</strong> of those. Always picking the claimant gets 79.4%, so it adds little there.</li>
                         <li>Handing cases over works better. In a separate setup, where a classifier decides, <strong>43%</strong> of contested cases go to a person, and they include <strong>79%</strong> of the ones the claimant lost.</li>
@@ -191,7 +191,7 @@
                     <ul class="bullets">
                         <li>RAG over live SEC EDGAR and NSE India filings with FinBERT sentiment; every report is scored on grounding and citation before display. Moving the local LLM to llama.cpp cut narrative generation from ~257 s to ~65 s on the same machine (<a href="https://github.com/shivaumsharma/FinSight-AI/blob/main/EVALUATION.md" target="_blank" rel="noopener">method</a>).</li>
                         <li>From-scratch WACC, FCFF and DCF engine with Monte Carlo simulation and a 31-signal factor scorecard.</li>
-                        <li>Point-in-time backtest scaled from ~80 to <strong>~1,000 tickers</strong>. It showed an earlier "70% accuracy" figure only measured agreement with analysts; I replaced it with 12-month forward accuracy against an Always-Buy baseline (38.6% vs 58.4%) and ship that number on every report.</li>
+                        <li>Point-in-time backtest scaled from ~80 to <strong>~1,000 tickers</strong>. Every report shows its 12-month forward accuracy next to an Always-Buy baseline (38.6% vs 58.4%).</li>
                         <li>Caught 2 look-ahead data leaks and a class-imbalance trap (61% raw accuracy was just majority-class guessing) in the ML classifier.</li>
                         <li>Next.js and FastAPI on AWS with Terraform; an optional Snowflake store for backtest results; 1,000+ tests in CI; an HMAC-signed cache closes an unsigned-pickle remote-code-execution risk.</li>
                     </ul>
@@ -260,7 +260,7 @@
             <!-- Argus -->
             <article class="project project--flip reveal">
                 <div class="project__body">
-                    <p class="project__kicker">Fraud detection · Graph ML · Razorpay AI Buildathon 2026</p>
+                    <p class="project__kicker">Fraud detection · Graph ML</p>
                     <h3 class="project__title">Argus</h3>
                     <p class="project__what">An AI risk manager for promo and referral abuse. Scoring one account at a time can't catch a ring of farmed accounts, so Argus builds a graph of accounts linked by shared devices, payment instruments and referral chains, and flags whole clusters. An LLM only writes the case for a human analyst; no code path bans or blocks anyone.</p>
                     <p class="proof">98.7% cluster precision (synthetic) &middot; checked on YelpChi, Elliptic and CTU-13 &middot; 55 tests</p>
@@ -403,7 +403,7 @@ grade     realized forward returns,
                         <h3>Data and AI Validation Intern</h3>
                         <p class="tl__org">Everpure</p>
                         <ul>
-                            <li>Six-month internship in data and AI validation. I joined after the company&#x27;s hiring case study, which I built as the <a href="#pure-insights">Pure Insights Command Center</a>.</li>
+                            <li>Six-month internship in data and AI validation.</li>
                         </ul>
                     </div>
                 </li>

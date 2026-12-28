@@ -61,7 +61,7 @@
             <section class="case__sec">
                 <h2>Decisions that mattered</h2>
                 <ol class="case__decisions">
-                    <li><h3>Report one accuracy number, and make it a hard one</h3><p>An earlier &quot;70% accuracy&quot; figure turned out to measure only agreement with analyst consensus. I replaced it with a single canonical metric: 12-month forward directional accuracy against an Always-Buy baseline, shown on every report.</p></li>
+                    <li><h3>Report one accuracy number, and make it a hard one</h3><p>Agreement with analyst consensus is easy to score well on and says little, so I use a single canonical metric instead: 12-month forward directional accuracy against an Always-Buy baseline, shown on every report.</p></li>
                     <li><h3>Keep the signals that don&#x27;t earn their place display-only</h3><p>The 31-signal scorecard and the ML valuation classifier are architecturally and test-enforced never to influence the recommendation until they beat the baseline.</p></li>
                     <li><h3>Drop approaches that measured worse, and say so</h3><p>A hand-labelled precision, NDCG and MRR evaluation showed a cross-encoder reranker was silently degrading retrieval, so I shipped raw retrieval. A fine-tuned embedding model also underperformed the baseline, so I declined to ship it.</p></li>
                 </ol>
