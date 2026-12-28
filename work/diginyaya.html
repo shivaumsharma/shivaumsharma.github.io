@@ -35,7 +35,7 @@
         <article class="case wrap">
             <a class="case__back" href="../index.html#work">&larr; All work</a>
             <header class="case__head">
-                <p class="project__kicker">Case study · Multi-agent AI · Legal tech</p>
+                <p class="project__kicker">Case study · Research and evaluation · Legal tech</p>
                 <h1 class="case__title">DigiNyaya</h1>
                 <p class="case__lead">A prototype that drafts resolutions for routine civil disputes with five coordinated AI agents, and is built to know which cases it must hand to a human.</p>
             </header>
@@ -63,7 +63,6 @@
                 <ol class="case__decisions">
                     <li><h3>Put deterministic guardrails around every model output</h3><p>The model proposes; code disposes. Relief amounts are clamped to a band derived from real precedents, only a person can dismiss a case, and citations are filtered to what was actually retrieved. Hallucinated citations are blocked before they reach a user.</p></li>
                     <li><h3>Hide the winnability score from the respondent</h3><p>Claimants see a 0 to 100 case-strength score before filing. Showing the same score to respondents let them coast on a low-effort reply because the AI had &quot;already decided&quot; the case was weak, so respondents see the evidence review but not the score.</p></li>
-                    <li><h3>Evaluate against real judgments, and retire numbers that did not hold up</h3><p>My first figures (a &ldquo;50% to 67%&rdquo; improvement) came from a pilot of 46 judgments. I scaled the evaluation to 23,841 archived district-court judgments, treated that pilot as superseded, and later replaced that run too with a stricter test. I now use a fixed set of 833 cases the system was never tuned on, and report contested cases separately.</p></li>
                 </ol>
             </section>
 
@@ -83,7 +82,6 @@
                 <ul class="bullets">
                     <li>On contested cases the pipeline is about level with always picking the claimant (80.1% against 79.4%). It is not a useful predictor of who wins.</li>
                     <li>The useful part is deciding what to hand over, and most of that comes from the classifier. At the same hand-over rate, the classifier alone catches the same 79%. Most of the cases handed over (62%) were ones the claimant won, and I have not measured whether human review improves the outcome.</li>
-                    <li>I withdrew an earlier &ldquo;56.3% full match with the real court&rdquo; figure. The proposed amount equalled the amount claimed in 491 of 493 proposals from the fallback engine, so matching the court&#x27;s amount showed no skill.</li>
                     <li>The pipeline&#x27;s confidence separates right from wrong only a little (AUROC 0.61, where 0.5 is chance).</li>
                     <li>The AWS backend could not complete a single login until 14 September: it had no TLS listener and the frontend correctly refused plain HTTP. I fixed it with a CloudFront distribution, and have since shut the hosting down to avoid the cost.</li>
                 </ul>
